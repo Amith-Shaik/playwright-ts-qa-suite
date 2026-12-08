@@ -1,0 +1,18 @@
+{
+  "name": "playwright-ts-qa-suite",
+  "version": "1.0.0",
+  "description": "Modular Playwright TypeScript E2E UI, Mobile, and REST API Automation Framework with POM, Postman collection, and GitHub Actions CI/CD",
+  "scripts": {
+    "test": "playwright test",
+    "test:smoke": "playwright test --grep @smoke",
+    "test:regression": "playwright test --grep @regression",
+    "test:api": "playwright test tests/api",
+    "test:mobile": "playwright test --project=\"Mobile Chrome\"",
+    "report": "playwright show-report"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.49.0",
+    "@types/node": "^22.10.0",
+    "typescript": "^5.7.2"
+  }
+}
