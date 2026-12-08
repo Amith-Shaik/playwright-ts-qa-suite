@@ -1,26 +1,49 @@
-# Playwright TypeScript E2E & REST API Automation Suite
+# Playwright TypeScript E2E, Mobile & REST API Automation Suite
 
-Modular **Playwright + TypeScript** test automation framework covering **Web UI (POM)**, **Mobile Viewport Emulation**, **REST API Integration**, **Postman**, and **GitHub Actions CI/CD**.
+An end-to-end **Playwright + TypeScript** test automation framework that validates both a **live e-commerce web application** ([SauceDemo](https://www.saucedemo.com)) and a **RESTful booking API** ([Restful-Booker](https://restful-booker.herokuapp.com)), integrated with **GitHub Actions CI/CD**.
 
-## Tech Stack & Capabilities
-- **Playwright (TypeScript)** with Page Object Model (POM) and web-first assertions
-- **Test Suites:** Functional, Smoke (`@smoke`), Regression (`@regression`), and End-to-End (`@e2e`)
-- **Cross-Browser & Mobile:** Desktop Chromium, Desktop Firefox, and Mobile Chrome (Pixel 5)
-- **API Testing:** Playwright `APIRequestContext` CRUD integration, JSON/regex schema checks, `<3s` SLA latency checks, negative `404` handling + Postman collection
-- **Reporting & Debugging:** HTML Test Report, Trace Viewer (`retain-on-failure`), failure screenshots, and GitHub Actions CI/CD
+---
 
-## Quick Start
-```bash
-npm install
-npx playwright install
-npm test
-```
+## What This Project Does
 
-## Targeted Runs
-```bash
-npm run test:smoke
-npm run test:regression
-npm run test:api
-npm run test:mobile
-npm run report
-```
+This repository demonstrates a unified QA automation workflow across UI, mobile, and backend API layers:
+
+1. **Web UI & Mobile Automation (`tests/ui/ecommerce-e2e.spec.ts`)**
+   - Uses the **Page Object Model (POM)** (`LoginPage`, `InventoryPage`, `CartPage`) with Playwright's auto-waiting and web-first assertions.
+   - Runs across **Desktop Chromium**, **Desktop Firefox**, and **Mobile Chrome (Pixel 5)** viewports.
+   - **Scenarios Covered:**
+     - `@smoke` Valid user login and product catalog verification.
+     - `@regression` Locked-out user negative login error validation.
+     - `@regression` Product price sorting (`low-to-high`) verification.
+     - `@e2e @smoke` Full add-to-cart and checkout completion flow.
+
+2. **REST API Integration & SLA Testing (`tests/api/booking-api.spec.ts` + `postman/`)**
+   - Uses Playwright's built-in `APIRequestContext` alongside an exportable **Postman collection** (`postman/restful-booker.postman_collection.json`).
+   - **Scenarios Covered:**
+     - `@smoke @api` `GET /booking` status `200`, non-empty array check, and `< 3000ms` SLA response-time assertion.
+     - `@regression @api` Full `POST /auth` → `POST /booking` → `GET /booking/:id` → `DELETE /booking/:id` CRUD flow with JSON/regex date validation and post-delete `404` verification.
+     - `@regression @api` Negative edge-case test confirming `404` for non-existent booking IDs.
+
+3. **Agile / JIRA & Reporting (`docs/` & GitHub Actions)**
+   - Includes a sample **JIRA User Story Acceptance Criteria & Defect Report Template** (`docs/JIRA_TEST_PLAN_AND_BUG_TEMPLATE.md`).
+   - Generates **Playwright HTML Reports**, **failure screenshots**, **videos**, and **Trace Viewer** files (`retain-on-failure`), uploaded automatically as artifacts in `.github/workflows/playwright.yml`.
+
+---
+
+## Project Structure
+
+```text
+playwright-ts-qa-suite/
+├── .github/workflows/playwright.yml          # GitHub Actions CI/CD pipeline
+├── docs/JIRA_TEST_PLAN_AND_BUG_TEMPLATE.md   # User story acceptance criteria & bug template
+├── pages/                                    # Page Object Model classes
+│   ├── LoginPage.ts
+│   ├── InventoryPage.ts
+│   └── CartPage.ts
+├── postman/restful-booker.postman_collection.json
+├── tests/
+│   ├── ui/ecommerce-e2e.spec.ts              # UI & Mobile E2E tests
+│   └── api/booking-api.spec.ts               # REST API CRUD & SLA tests
+├── playwright.config.ts                      # Browsers, Pixel 5 mobile, HTML & trace config
+├── tsconfig.json
+└── package.json
